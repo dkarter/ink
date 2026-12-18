@@ -1,6 +1,9 @@
 name: Release Please
 
 on:
+  # arbitre ignore=dangerous-triggers
+  # Runs only after CI succeeds for a push to main (see the job condition), checks
+  # out that commit, and releases only if it is still the head of main.
   workflow_run:
     workflows:
       - CI
@@ -20,6 +23,7 @@ jobs:
   release-please:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       release_created: ${{ steps.release-context.outputs.active }}
       release_sha: ${{ steps.release-context.outputs.release_sha }}
@@ -48,7 +52,7 @@ jobs:
         id: release_app_token
         if: ${{ steps.verify.outputs.current == 'true' }}
         # v3.2.0 is an immutable GitHub release.
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@v3.2.0
         with:
           client-id: ${{ vars.RELEASE_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_PRIVATE_KEY }}
@@ -146,6 +150,7 @@ jobs:
             extension: .exe
             archive: zip
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -157,8 +162,9 @@ jobs:
 
       - name: Install Rust build tools
         # v4.3.0 is an immutable GitHub release.
-        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        uses: jdx/mise-action@v4.3.0
         with:
+          cache: false
           install_args: rust mr-boxington
 
       - name: Add release target
@@ -219,6 +225,7 @@ jobs:
       - release-please
       - build-release
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
