@@ -6,7 +6,7 @@ ink = "cargo run --bin ink --"
 [tools]
 "github:crate-ci/committed" = "latest"
 "npm:@fission-ai/openspec" = { version = "1.13.0", allow_builds = false }
-aube = "v2.2.17"
+aube = "v2.12.1"
 dprint = "0.57.4"
 fnox = "latest"
 mr-boxington = "v1.12.0"
