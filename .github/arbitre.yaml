@@ -13,4 +13,4 @@ rules:
     policies:
       # Accept the tag of an immutable GitHub release; any other action must be
       # pinned to a full commit SHA with its version in a comment.
-      '*': immutable-release
+      "*": immutable-release
